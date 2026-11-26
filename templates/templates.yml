@@ -30,8 +30,7 @@ id: slopctl-starter
 # - slopctl versions before 23.3.0 ignore `id`
 #
 # Placeholders:
-#   $workspace     - Project root directory
-#   $userprofile   - User profile/home directory
+#   $workspace     - Project root directory (slopctl installs only into the workspace)
 #   $instructions  - Fragment merged into main AGENTS.md at insertion points
 #
 # Insertion Points (markdown comments preserved in final AGENTS.md):

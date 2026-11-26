@@ -1,4 +1,4 @@
-version: 1
+version: 2
 
 agents:
   - name: cursor
@@ -13,7 +13,6 @@ agents:
       - .claude
     prompt_dir: '$workspace/.claude/commands'
     skill_dir: '$workspace/.claude/skills'
-    userprofile_skill_dir: '$userprofile/.claude/skills'
     reads_cross_client_skills: false
 
   - name: codex
@@ -21,7 +20,6 @@ agents:
       - .codex
     prompt_dir: '$workspace/.codex/prompts'
     skill_dir: '$workspace/.codex/skills'
-    userprofile_skill_dir: '$userprofile/.codex/skills'
     reads_cross_client_skills: true
 
   - name: copilot
@@ -29,15 +27,13 @@ agents:
       - .github/prompts
     prompt_dir: '$workspace/.github/prompts'
     skill_dir: '$workspace/.github/skills'
-    userprofile_skill_dir: '$userprofile/.copilot/skills'
     reads_cross_client_skills: true
 
   - name: vibe
     markers:
       - .vibe
-    prompt_dir: '$userprofile/.vibe/prompts'
+    prompt_dir: '$workspace/.vibe/prompts'
     skill_dir: '$workspace/.vibe/skills'
-    userprofile_skill_dir: '$userprofile/.vibe/skills'
     reads_cross_client_skills: true
 
   - name: opencode
@@ -45,7 +41,6 @@ agents:
       - .opencode
     prompt_dir: '$workspace/.opencode/commands'
     skill_dir: '$workspace/.opencode/skills'
-    userprofile_skill_dir: '$userprofile/.config/opencode/skills'
     reads_cross_client_skills: true
 
   - name: pi
@@ -53,7 +48,6 @@ agents:
       - .pi
     prompt_dir: '$workspace/.pi/prompts'
     skill_dir: '$workspace/.pi/skills'
-    userprofile_skill_dir: '$userprofile/.pi/agent/skills'
     reads_cross_client_skills: true
 
   - name: kiro
@@ -61,13 +55,11 @@ agents:
       - .kiro
     prompt_dir: '$workspace/.kiro/prompts'
     skill_dir: '$workspace/.kiro/skills'
-    userprofile_skill_dir: '$userprofile/.kiro/skills'
     reads_cross_client_skills: false
 
   - name: goose
     markers:
       - .goose
-    prompt_dir: '$userprofile/.config/goose/prompts'
     skill_dir: '$workspace/.goose/skills'
     reads_cross_client_skills: true
 
@@ -75,7 +67,5 @@ agents:
     markers:
       - .cline
       - .clinerules
-    prompt_dir: '$userprofile/.cline/data/workflows'
     skill_dir: '$workspace/.cline/skills'
-    userprofile_skill_dir: '$userprofile/.cline/skills'
     reads_cross_client_skills: false
