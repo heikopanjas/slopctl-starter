@@ -4,6 +4,21 @@ This file is the append-only log of project decisions and notable changes, maint
 
 <!-- {changelog} -->
 
+### 2026-11-30 (format v5, codex skills and slopctl 25 notes)
+
+- codex agent defaults: dropped `prompt_dir` and moved `skill_dir` to `.agents/skills`, the only
+  project skill directory Codex reads; Codex has no prompts directory
+- recent-updates skill: the safety notes now say that `init` and `update` create `UPDATES.md`
+  when it is missing but never overwrite it, and that `update --file UPDATES.md` is refused
+- templates.yml header: agent skills override a shared skill of the same name, and language
+  skills are placed where the installed agents read them
+- rationale: the codex entry did not match how Codex works, and the skill and header still
+  described behavior from before slopctl 25.0.0
+- verified with slopctl 25.0.0: all three `--verify` checks pass; codex alone and together
+  with claude and vibe installs cleanly; updating a workspace installed with the old codex
+  entry moves `init-session` from `.codex/skills` to `.agents/skills`
+- no format version bump: content-only change
+
 ### 2026-11-18 (format v5, pi project settings)
 
 - added templates/pi/settings.json, installed to .pi/settings.json for the pi agent

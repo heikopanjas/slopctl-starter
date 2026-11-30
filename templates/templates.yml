@@ -14,8 +14,10 @@ id: slopctl-starter
 # - `includes` field on languages to compose shared groups or other languages
 #
 # V4 additions:
-# - `skills` on agents: skills associated with a specific agent (installed to agent skill dir)
-# - `skills` on languages: skills associated with a language (installed to cross-client .agents/skills/)
+# - `skills` on agents: skills associated with a specific agent (installed to agent skill dir);
+#   an agent skill named like a top-level or language skill overrides it for that agent
+# - `skills` on languages: skills associated with a language, placed where the installed agents
+#   read them (.agents/skills/ for cross-client readers, an agent's own skill dir otherwise)
 # - `skills` on shared groups: propagated to including languages via `includes`
 #
 # V5 additions:

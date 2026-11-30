@@ -1,6 +1,6 @@
 # Project Instructions for AI Coding Agents
 
-**Last updated:** 2026-11-18
+**Last updated:** 2026-11-30
 
 <!-- {preamble} -->
 

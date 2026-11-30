@@ -18,8 +18,7 @@ agents:
   - name: codex
     markers:
       - .codex
-    prompt_dir: '$workspace/.codex/prompts'
-    skill_dir: '$workspace/.codex/skills'
+    skill_dir: '$workspace/.agents/skills'
     reads_cross_client_skills: true
 
   - name: copilot
