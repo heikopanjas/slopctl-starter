@@ -204,7 +204,7 @@ public init(
 
 ### Line Length
 
-- Target maximum: **120 characters** per line
+- Target maximum: **187 characters** per line
 - Break long lines at logical points (parameters, operators, closures)
 
 ```swift
