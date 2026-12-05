@@ -1,9 +1,15 @@
 # slopctl-starter
 
+> **This repository is retired.** The starter catalog now lives in
+> [`starter/`](https://github.com/heikopanjas/slopctl/tree/main/starter) of the slopctl repository,
+> and slopctl 25.3.0 and later download it from <https://slopctl.me>. Older slopctl versions still
+> read this repository, which stays frozen; upgrade slopctl to get catalog updates. Changes to the
+> starter catalog go to the slopctl repository.
+
 The starter template catalog for [slopctl](https://github.com/heikopanjas/slopctl), a Rust CLI
 that manages coding agent instruction files (AGENTS.md, CLAUDE.md, and friends) across workspaces.
 
-It is a sample catalog: slopctl uses it by default, and you can use it as is, fork it as the
+It was a sample catalog: slopctl up to 25.1.x uses it by default, and you can use it as is, fork it as the
 starting point for your own templates, or keep it as the baseline and add your own (including
 private) template systems on top of it as
 [template layers](https://github.com/heikopanjas/slopctl#adding-template-systems-layers).
@@ -42,17 +48,9 @@ layers stacked on top of it need ids of their own.
 
 ## Making changes
 
-Edit files under `templates/` (or `defaults/`), following the conventions already in
-`templates.yml`. Then, from a slopctl workspace:
-
-```
-slopctl templates --update --from /path/to/slopctl-starter/templates
-slopctl agents --update --from /path/to/slopctl-starter/defaults
-slopctl models --update --from /path/to/slopctl-starter/defaults
-slopctl templates --verify
-```
-
-to test against your local copy before publishing.
+This repository takes no more changes. Edit `starter/templates/` or `starter/defaults/` in the
+[slopctl repository](https://github.com/heikopanjas/slopctl) instead; each slopctl release on `main`
+publishes the catalog to slopctl.me.
 
 ## License
 

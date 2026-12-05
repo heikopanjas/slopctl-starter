@@ -1,6 +1,6 @@
 # Project Instructions for AI Coding Agents
 
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-05
 
 <!-- {preamble} -->
 
@@ -14,7 +14,9 @@ Run `/init-session` at the beginning of each new session, OR read this entire fi
 
 ## Mission Statement
 
-slopctl-starter is the default template catalog for [slopctl](https://github.com/heikopanjas/slopctl), a Rust CLI that manages coding agent instruction files (AGENTS.md, CLAUDE.md, and friends) across workspaces. It holds data only, no code. `slopctl templates --update` downloads it into a local cache and installs from there.
+**Retired (2026-12-05):** the catalog moved to `starter/` in the slopctl repository and is served from slopctl.me by slopctl 25.3.0 and later. This repository is frozen and archived; slopctl up to 25.1.x still downloads `templates/` and `defaults/` from its `develop` branch, so they must never change or be removed.
+
+slopctl-starter was the default template catalog for [slopctl](https://github.com/heikopanjas/slopctl), a Rust CLI that manages coding agent instruction files (AGENTS.md, CLAUDE.md, and friends) across workspaces. It holds data only, no code. `slopctl templates --update` downloads it into a local cache and installs from there.
 
 Key features:
 
@@ -31,7 +33,7 @@ Key features:
 - **Framework:** slopctl template catalog format, version 5 (`version:` in `templates/templates.yml`)
 - **Version Control:** Git, working branch `develop`, release branch `main`
 - **Package Manager:** none; consumed by slopctl via `slopctl templates --update`
-- **CI/CD:** GitHub Actions (`.github/workflows/release.yml`) zips `templates/`, `defaults/`, and `LICENSE` and publishes a `catalog-<timestamp>-<sha>` release on every push to `main`
+- **CI/CD:** none since retirement; the `release.yml` workflow that published `catalog-<timestamp>-<sha>` releases was removed, the existing releases stay
 - **License:** MIT
 
 ## Session Protocol
@@ -92,13 +94,13 @@ When initializing a session or analyzing the workspace, refer to instruction fil
 1. **Maintain Consistency**: Keep code style consistent across the codebase
 2. **Test First**: Write tests before implementing features when applicable
 3. **Document Changes**: Update documentation when changing functionality
-4. **Code Review**: solo self-review. Review the diff locally on `develop`, verify it with slopctl (see Testing), then fast-forward `main`. Every push to `main` publishes a release, so only push reviewed and verified changes
+4. **Code Review**: none; the repository is retired and takes no more changes
 5. **Date Changes**: Update the "Last updated" timestamp in this file when making changes
 6. **Log Updates**: Add entries to the "Recent Updates & Decisions" log in `UPDATES.md`
 
 ### Development Guidelines
 
-- Edit only `templates/` and `defaults/` for catalog changes. The root `AGENTS.md`, `CLAUDE.md`, `UPDATES.md`, `.claude/`, and `.slopctl/` are slopctl's own install output in this workspace, not catalog sources
+- Do not edit `templates/` or `defaults/`: catalog changes go to `starter/` in the slopctl repository, and older slopctl versions read these folders as they are. The root `AGENTS.md`, `CLAUDE.md`, `UPDATES.md`, `.claude/`, and `.slopctl/` are slopctl's own install output in this workspace, not catalog sources
 - Register every new template file or skill in `templates/templates.yml`, following the existing conventions for `agents`, `shared`, `languages`, `integration`, `principles`, `mission`, and `skills`
 - Keep paired content in sync: a fragment in `templates/` and its skill in `templates/skills/` (for example `rust-build-commands.md` and `skills/rust-build-commands/SKILL.md`), and coding conventions with the matching `*-format-instructions.*` file (for example max line length)
 - Skills follow the agentskills.io layout: one directory per skill containing `SKILL.md`
