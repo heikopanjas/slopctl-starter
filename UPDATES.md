@@ -4,6 +4,18 @@ This file is the append-only log of project decisions and notable changes, maint
 
 <!-- {changelog} -->
 
+### 2026-12-05 (format v5, repository retired)
+
+- the starter catalog moved to `starter/` in the slopctl repository; slopctl 25.3.0 and later
+  download it from slopctl.me, with the slopctl repository on GitHub as fallback
+- README and AGENTS.md mark this repository as retired and point to the new home
+- removed `.github/workflows/release.yml`, so no more `catalog-*` releases are published; the
+  existing releases stay
+- rationale: one place to maintain the catalog, released together with slopctl
+- `templates/` and `defaults/` stay unchanged on `develop` and `main`: slopctl up to 25.1.x
+  downloads them from `develop` by default
+- no format version bump: no catalog change
+
 ### 2026-11-30 (format v5, codex skills and slopctl 25 notes)
 
 - codex agent defaults: dropped `prompt_dir` and moved `skill_dir` to `.agents/skills`, the only
